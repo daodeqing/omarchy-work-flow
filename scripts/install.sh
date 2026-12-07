@@ -10,10 +10,10 @@ set -euo pipefail
 #   - ~/.local/share/applications/work-flow.desktop (Omarchy WebApp launcher)
 
 readonly REPO="daodeqing/work-flow"
-readonly RELEASE_TAG="v0.3.0"
-readonly BACKEND_COMMIT="f7e1538ffa6ede39a0abbcea6cc74ec2e8d2062d"
+readonly RELEASE_TAG="v0.4.0"
+readonly BACKEND_COMMIT="a8b2daf80ae9633b609a11d1c7656329514d79ab"
 readonly ARCHIVE_NAME="WorkFlow-omarchy-linux-x64.tar.gz"
-readonly EXPECTED_ARCHIVE_SHA256="d1abf4c62470374e2a75a67f6c19549500d17300b248a0e855605b2002250fa3"
+readonly EXPECTED_ARCHIVE_SHA256="decf08aaefa45070ac26ad3fb75dd931dd7bca44f97d941e426133217d7038b4"
 PLUGIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN_DIR="${HOME}/.local/bin"
 SHARE_DIR="${HOME}/.local/share/work-flow"
@@ -164,10 +164,10 @@ install_from_source() {
   local src_dir="$TMP_DIR/src"
   rm -rf "$src_dir" || return 1
 
-  log "Cloning ${REPO} at pinned commit f7e1538ffa6ede39a0abbcea6cc74ec2e8d2062d and building from source..."
+  log "Cloning ${REPO} at pinned commit a8b2daf80ae9633b609a11d1c7656329514d79ab and building from source..."
   git clone --no-checkout "https://github.com/${REPO}.git" "$src_dir" \
-    && git -C "$src_dir" checkout --detach f7e1538ffa6ede39a0abbcea6cc74ec2e8d2062d \
-    && test "$(git -C "$src_dir" rev-parse HEAD)" = "f7e1538ffa6ede39a0abbcea6cc74ec2e8d2062d" \
+    && git -C "$src_dir" checkout --detach a8b2daf80ae9633b609a11d1c7656329514d79ab \
+    && test "$(git -C "$src_dir" rev-parse HEAD)" = "a8b2daf80ae9633b609a11d1c7656329514d79ab" \
     && pnpm --dir "$src_dir/web" install --frozen-lockfile \
     && pnpm --dir "$src_dir/web" build \
     && cargo build --manifest-path "$src_dir/Cargo.toml" --release -p wp-hub -p wp-mcp \
